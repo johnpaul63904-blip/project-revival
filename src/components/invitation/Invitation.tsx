@@ -3,7 +3,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   CalendarDays,
-  Check,
   Clock3,
   Heart,
   MapPin,
@@ -15,7 +14,6 @@ import {
 import { wedding, type WeddingEvent } from "@/config/wedding";
 import { Navigation } from "./Navigation";
 import { Countdown } from "./Countdown";
-import { RsvpForm } from "./RsvpForm";
 import {
   CornerOrnaments,
   GeometricStar,
@@ -241,13 +239,6 @@ export function Invitation() {
           </div>
         </section>
 
-        <section id="rsvp" className="pattern-light relative bg-secondary/50 px-5 py-24 sm:px-8 sm:py-32">
-          <div className="relative mx-auto max-w-5xl">
-            <Reveal><SectionHeading eyebrow="Répondez s'il vous plaît" title="Will you join us?" description="Your presence would make our celebration complete. Kindly share your response with the family." /></Reveal>
-            <Reveal delay={0.1}><RsvpForm /></Reveal>
-          </div>
-        </section>
-
         <section className="closing-scene pattern-dark relative overflow-hidden bg-emerald-deep px-5 py-28 text-center text-ivory sm:px-8 sm:py-36">
           <div className="closing-particles pointer-events-none absolute inset-0" aria-hidden="true">
             {Array.from({ length: 24 }, (_, index) => (
@@ -263,7 +254,6 @@ export function Invitation() {
             <p className="mt-6 font-display text-3xl leading-tight text-gold-light italic sm:mt-7 sm:text-4xl">{wedding.messages.gratitude}</p>
             <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-ivory/65">With love and prayers,<br /><span className="font-display text-2xl text-ivory">{wedding.couple.groomShort} & {wedding.couple.brideShort}</span></p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <a href="#rsvp" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold px-7 text-[10px] font-semibold tracking-[0.2em] text-emerald-deep uppercase transition hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"><Check className="size-4" aria-hidden="true" /> Send your RSVP</a>
               <a href="#welcome" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-gold/45 px-7 text-[10px] font-semibold tracking-[0.2em] text-gold-light uppercase transition hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">Back to the beginning <ArrowUpRight className="size-4 -rotate-45" aria-hidden="true" /></a>
             </div>
           </Reveal>

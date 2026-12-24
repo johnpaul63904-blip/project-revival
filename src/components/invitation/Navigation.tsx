@@ -20,9 +20,6 @@ export function Navigation() {
               {link.label}
             </a>
           ))}
-          <a href="#rsvp" className="rounded-full border border-gold/60 px-4 py-2 text-[9px] font-semibold tracking-[0.18em] text-gold-light uppercase transition hover:bg-gold hover:text-emerald-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:px-5">
-            RSVP
-          </a>
         </div>
       </div>
     </nav>
