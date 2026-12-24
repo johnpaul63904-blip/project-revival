@@ -34,14 +34,14 @@ function EventCard({ event, index }: { event: WeddingEvent; index: number }) {
   const featured = event.id === "walima";
   return (
     <Reveal delay={index * 0.1} className="h-full">
-      <article className={`event-card group relative flex h-full min-h-105 flex-col overflow-hidden rounded-sm border p-7 text-center transition duration-500 hover:-translate-y-2 sm:p-8 ${featured ? "border-gold/50 bg-primary text-ivory shadow-elegant" : event.id === "lunch" ? "border-gold/35 bg-secondary/65 text-foreground" : "border-gold/35 bg-card text-foreground"}`}>
+      <article className={`event-card group relative flex h-full min-h-105 flex-col overflow-hidden rounded-sm border px-7 py-9 text-center transition duration-500 hover:-translate-y-2 sm:p-8 ${featured ? "border-gold/50 bg-primary text-ivory shadow-elegant" : event.id === "lunch" ? "border-gold/35 bg-secondary/65 text-foreground" : "border-gold/35 bg-card text-foreground"}`}>
         <div className={`pointer-events-none absolute inset-2 border ${featured ? "border-gold/25" : "border-gold/20"}`} />
         <GeometricStar className={`pointer-events-none absolute -top-12 -right-12 size-40 opacity-[0.07] transition duration-700 group-hover:rotate-45 ${featured ? "text-gold" : "text-primary"}`} />
         <div className={`relative mx-auto grid size-16 place-items-center rounded-full border ${featured ? "border-gold/45 bg-emerald-deep/50 text-gold-light" : "border-gold/45 bg-background/65 text-primary"}`}>
           <EventIcon id={event.id} />
         </div>
         <p className={`relative mt-6 text-[9px] font-semibold tracking-[0.26em] uppercase ${featured ? "text-gold" : "text-primary"}`}>{event.eyebrow}</p>
-        <h3 className="relative mt-3 font-display text-4xl font-medium tracking-tight">{event.name}</h3>
+        <h3 className="relative mt-3 font-display text-4xl leading-tight font-medium tracking-tight text-balance">{event.name}</h3>
         <div className={`relative mx-auto mt-4 w-28 ${featured ? "text-gold" : "text-gold-dark"}`}><OrnamentDivider /></div>
         <div className="relative mt-5 space-y-2">
           <p className={`font-display text-xl ${featured ? "text-ivory" : "text-foreground"}`}>{event.date}</p>
@@ -77,15 +77,15 @@ export function Invitation() {
       <main>
         <section id="welcome" className="pattern-light relative overflow-hidden px-5 pt-32 pb-20 sm:px-8 sm:pt-40 sm:pb-28">
           <div className="pointer-events-none absolute top-32 left-1/2 h-150 w-150 -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
-          <Reveal className="invitation-arch relative mx-auto max-w-5xl border border-gold/45 bg-card/80 px-6 py-16 text-center shadow-elegant sm:px-14 sm:py-20 lg:px-24">
-            <CornerOrnaments />
+          <Reveal className="invitation-arch relative mx-auto max-w-5xl border border-gold/45 bg-card/80 px-6 pt-16 pb-24 text-center shadow-elegant sm:px-14 sm:pt-20 sm:pb-28 lg:px-24">
+            <CornerOrnaments corners="bottom" />
             <div className="relative">
               <GeometricStar className="mx-auto size-12 text-gold-dark" />
-              <p className="mt-7 font-arabic text-2xl leading-relaxed text-primary sm:text-3xl" dir="rtl">{wedding.messages.greetingArabic}</p>
-              <p className="mt-3 text-[9px] tracking-[0.18em] text-muted-foreground uppercase sm:text-[10px]">{wedding.messages.greetingEnglish}</p>
-              <h1 className="mt-10 font-display text-5xl font-medium tracking-[-0.035em] text-primary italic sm:text-7xl">Alhamdulillah</h1>
+              <p className="mt-6 font-arabic text-3xl leading-[1.9] text-primary sm:text-4xl" dir="rtl" lang="ar">{wedding.messages.greetingArabic}</p>
+              <p className="mx-auto mt-2 max-w-[16rem] text-[10px] leading-5 tracking-[0.16em] text-balance text-muted-foreground uppercase sm:max-w-none sm:text-[11px] sm:tracking-[0.18em]">{wedding.messages.greetingEnglish}</p>
+              <h1 className="mt-9 font-display text-5xl leading-[1.1] font-medium tracking-[-0.03em] text-primary italic sm:mt-10 sm:text-7xl">Alhamdulillah</h1>
               <div className="mx-auto mt-6 w-52 text-gold-dark"><OrnamentDivider /></div>
-              <p className="mx-auto mt-7 max-w-2xl font-display text-xl leading-9 text-foreground/80 italic sm:text-2xl sm:leading-10">{wedding.messages.welcome}</p>
+              <p className="mx-auto mt-7 max-w-2xl font-display text-xl leading-8 text-pretty text-foreground/80 italic sm:text-2xl sm:leading-10">{wedding.messages.welcome}</p>
               <a href="#our-story" className="mt-10 inline-flex items-center gap-3 text-[10px] font-semibold tracking-[0.24em] text-primary uppercase transition hover:text-gold-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
                 Discover our invitation <ArrowDown className="size-4" aria-hidden="true" />
               </a>
@@ -105,16 +105,16 @@ export function Invitation() {
               </Reveal>
             )}
 
-            <div className="relative mt-16 grid items-center gap-10 md:grid-cols-[1fr_auto_1fr] md:gap-12">
+            <div className="relative mt-14 grid items-center gap-10 sm:mt-16 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-start md:gap-12">
               <Reveal className="text-center md:text-right">
                 <p className="text-[10px] font-semibold tracking-[0.28em] text-primary uppercase">The groom</p>
-                <h3 className="mt-4 font-display text-5xl leading-[0.95] font-medium tracking-[-0.035em] text-foreground sm:text-6xl">{wedding.couple.groom}</h3>
+                <h3 className="mt-4 font-display text-5xl leading-[1.02] font-medium tracking-[-0.03em] text-balance text-foreground sm:text-6xl">{wedding.couple.groom}</h3>
                 <div className="mx-auto mt-5 w-32 text-gold-dark md:mr-0"><OrnamentDivider /></div>
                 <p className="mt-5 font-display text-lg italic text-muted-foreground">{wedding.host.relationship} of</p>
-                <p className="mt-1 font-display text-2xl text-primary">{wedding.host.name}</p>
+                <p className="mt-1 font-display text-2xl leading-tight text-balance text-primary">{wedding.host.name}</p>
               </Reveal>
 
-              <Reveal className="relative mx-auto flex size-28 items-center justify-center md:size-36" delay={0.12}>
+              <Reveal className="relative mx-auto flex size-28 items-center justify-center md:size-36 md:self-center" delay={0.12}>
                 <div className="absolute inset-0 rotate-45 border border-gold/50" />
                 <div className="absolute inset-3 rotate-45 border border-gold/25" />
                 <Heart className="relative size-8 fill-gold/20 text-gold-dark" strokeWidth={1} aria-hidden="true" />
@@ -122,11 +122,11 @@ export function Invitation() {
 
               <Reveal className="text-center md:text-left" delay={0.2}>
                 <p className="text-[10px] font-semibold tracking-[0.28em] text-primary uppercase">The bride</p>
-                <h3 className="mt-4 font-display text-5xl leading-[0.95] font-medium tracking-[-0.035em] text-foreground sm:text-6xl">{wedding.couple.bride}</h3>
+                <h3 className="mt-4 font-display text-5xl leading-[1.02] font-medium tracking-[-0.03em] text-balance text-foreground sm:text-6xl">{wedding.couple.bride}</h3>
                 <div className="mx-auto mt-5 w-32 text-gold-dark md:ml-0"><OrnamentDivider /></div>
                 <p className="mt-5 font-display text-lg italic text-muted-foreground">{wedding.brideFamily.relationship} of</p>
-                <p className="mt-1 font-display text-2xl text-primary">{wedding.brideFamily.parent}</p>
-                <p className="mt-1 text-xs tracking-wide text-muted-foreground">{wedding.brideFamily.locality}</p>
+                <p className="mt-1 font-display text-2xl leading-tight text-balance text-primary">{wedding.brideFamily.parent}</p>
+                <p className="mt-2 text-xs tracking-wide text-muted-foreground">{wedding.brideFamily.locality}</p>
               </Reveal>
             </div>
           </div>
@@ -137,10 +137,10 @@ export function Invitation() {
           <div className="relative mx-auto max-w-6xl">
             <Reveal><SectionHeading dark eyebrow="Save the date" title="A day written in our destiny" description="Insha Allah, our Nikah will take place on" /></Reveal>
             <Reveal className="mx-auto mt-14 max-w-5xl" delay={0.12}>
-              <div className="date-frame relative border border-gold/45 px-5 py-10 text-center sm:px-12 sm:py-14">
-                <CornerOrnaments />
-                <div className="relative grid items-center gap-6 sm:grid-cols-[1fr_auto_1fr]">
-                  <div className="sm:text-right">
+              <div className="date-frame relative border border-gold/45 px-5 pt-14 pb-[4.5rem] text-center sm:px-12 sm:pt-16 sm:pb-32">
+                <CornerOrnaments corners="bottom" />
+                <div className="relative grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-8">
+                  <div className="md:text-right">
                     <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{wedding.ceremony.displayDay}</p>
                     <p className="mt-2 font-display text-2xl italic text-ivory/85">{wedding.ceremony.displayTime}</p>
                   </div>
@@ -148,13 +148,13 @@ export function Invitation() {
                     <span className="font-display text-7xl leading-none text-gold-light sm:text-8xl lg:text-9xl">10</span>
                     <span className="h-20 w-px bg-gold/35 sm:h-28" />
                     <div className="text-left">
-                      <span className="block font-display text-3xl tracking-wide text-ivory sm:text-4xl">JANUARY</span>
-                      <span className="mt-1 block font-display text-4xl text-gold sm:text-5xl">2027</span>
+                      <span className="block font-display text-3xl leading-none tracking-wide text-ivory sm:text-4xl">JANUARY</span>
+                      <span className="mt-2 block font-display text-4xl leading-none text-gold sm:text-5xl">2027</span>
                     </div>
                   </div>
-                  <div className="sm:text-left">
-                    <p className="text-[10px] tracking-[0.3em] text-gold uppercase">Vijayawada</p>
-                    <p className="mt-2 text-xs text-ivory/60 italic">{wedding.ceremony.hijriDate}</p>
+                  <div className="md:text-left">
+                    <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{wedding.ceremony.city}</p>
+                    <p className="mt-2 text-xs leading-5 text-ivory/65 italic">{wedding.ceremony.hijriDate}</p>
                   </div>
                 </div>
                 <Countdown />
@@ -182,14 +182,14 @@ export function Invitation() {
             <Reveal><SectionHeading eyebrow="Where we celebrate" title="The Walima Venue" description="Join us for dinner, heartfelt conversations, and an evening filled with warm wishes." /></Reveal>
             <Reveal className="mt-14 overflow-hidden rounded-sm border border-gold/45 bg-card shadow-elegant" delay={0.1}>
               <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
-                <div className="relative flex flex-col justify-center p-8 sm:p-12 lg:p-14">
-                  <CornerOrnaments />
+                <div className="relative flex flex-col justify-center px-8 py-20 sm:px-12 sm:py-24 lg:px-14">
+                  <CornerOrnaments size="sm" />
                   <div className="relative">
                     <div className="location-pin mx-auto grid size-16 place-items-center rounded-full border border-gold/45 bg-primary text-gold-light lg:mx-0"><MapPin className="size-7" strokeWidth={1.3} aria-hidden="true" /></div>
                     <p className="mt-7 text-center text-[10px] tracking-[0.25em] text-primary uppercase lg:text-left">Walima dinner · 11 January</p>
-                    <h3 className="mt-4 text-center font-display text-4xl leading-tight text-foreground lg:text-left">{wedding.venue.name}</h3>
+                    <h3 className="mt-4 text-center font-display text-4xl leading-tight text-balance text-foreground lg:text-left">{wedding.venue.name}</h3>
                     <p className="mt-4 text-center text-sm leading-7 text-muted-foreground lg:text-left">{wedding.venue.address}<br />Monday at 7:30 p.m.</p>
-                    <a href={wedding.venue.mapUrl} target="_blank" rel="noreferrer" className="mt-8 inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-sm bg-primary px-6 text-[10px] font-semibold tracking-[0.2em] text-primary-foreground uppercase transition hover:bg-emerald focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" aria-label="Get directions to Saisudha Function Hall (opens in a new tab)">
+                    <a href={wedding.venue.mapUrl} target="_blank" rel="noreferrer" className="mx-auto mt-8 flex min-h-12 w-full max-w-sm items-center justify-center gap-3 rounded-sm bg-primary px-6 text-[10px] font-semibold tracking-[0.2em] text-primary-foreground uppercase transition hover:bg-emerald focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" aria-label="Get directions to Saisudha Function Hall (opens in a new tab)">
                       <NavigationIcon className="size-4" aria-hidden="true" /> Get directions
                     </a>
                   </div>
@@ -200,8 +200,8 @@ export function Invitation() {
               </div>
             </Reveal>
             <Reveal className="mx-auto mt-8 max-w-3xl text-center" delay={0.15}>
-              <a href={wedding.events[0]?.mapUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border-b border-gold-dark/50 pb-1 text-[10px] font-semibold tracking-[0.18em] text-primary uppercase transition hover:border-primary">
-                <MapPin className="size-3.5" aria-hidden="true" /> Nikah: Near Aqsa Masjid, Sanathnagar <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              <a href={wedding.events[0]?.mapUrl} target="_blank" rel="noreferrer" className="inline-flex max-w-full items-center gap-2 border-b border-gold-dark/50 pb-1 text-[10px] leading-5 font-semibold tracking-[0.14em] text-primary uppercase transition hover:border-primary sm:tracking-[0.18em]">
+                <MapPin className="size-3.5 shrink-0" aria-hidden="true" /> Nikah: Near Aqsa Masjid, Sanathnagar <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
               </a>
             </Reveal>
           </div>
@@ -212,7 +212,7 @@ export function Invitation() {
           <Reveal className="relative mx-auto max-w-4xl text-center">
             <GeometricStar className="slow-spin mx-auto size-20 text-gold sm:size-24" />
             <p className="mt-8 text-[10px] font-semibold tracking-[0.34em] text-gold uppercase">A prayer for our journey</p>
-            <blockquote className="mt-7 font-display text-4xl leading-[1.2] font-medium tracking-[-0.02em] text-balance italic sm:text-5xl lg:text-6xl">“{wedding.messages.dua}”</blockquote>
+            <blockquote className="mt-7 font-display text-[2rem] leading-[1.25] font-medium tracking-[-0.02em] text-balance italic sm:text-5xl sm:leading-[1.2] lg:text-6xl">“{wedding.messages.dua}”</blockquote>
             <div className="mx-auto mt-9 w-56 text-gold"><OrnamentDivider /></div>
             <p className="mt-6 text-xs tracking-[0.2em] text-ivory/60 uppercase">Ameen</p>
           </Reveal>
@@ -222,21 +222,21 @@ export function Invitation() {
           <div className="mx-auto max-w-5xl">
             <Reveal><SectionHeading eyebrow="With the blessings of our parents and families" title="Together, we invite you" description={wedding.messages.family} /></Reveal>
             <div className="relative mt-14 grid gap-6 md:grid-cols-2">
-              <Reveal className="family-card relative border border-gold/35 bg-card p-8 text-center sm:p-10">
-                <CornerOrnaments />
+              <Reveal className="family-card relative h-full border border-gold/35 bg-card px-8 py-[4.5rem] text-center sm:px-12 sm:py-24">
+                <CornerOrnaments size="sm" />
                 <p className="text-[9px] font-semibold tracking-[0.26em] text-primary uppercase">The groom's family</p>
-                <h3 className="mt-5 font-display text-3xl text-foreground sm:text-4xl">{wedding.host.name}</h3>
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">Requests the honour of your gracious presence at the marriage of his elder son, {wedding.couple.groom}.</p>
+                <h3 className="mt-4 font-display text-3xl leading-tight text-balance text-foreground sm:text-4xl">{wedding.host.name}</h3>
+                <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-pretty text-muted-foreground">Requests the honour of your gracious presence at the marriage of his elder son, {wedding.couple.groom}.</p>
               </Reveal>
-              <Reveal className="family-card relative border border-gold/35 bg-card p-8 text-center sm:p-10" delay={0.12}>
-                <CornerOrnaments />
+              <Reveal className="family-card relative h-full border border-gold/35 bg-card px-8 py-[4.5rem] text-center sm:px-12 sm:py-24" delay={0.12}>
+                <CornerOrnaments size="sm" />
                 <p className="text-[9px] font-semibold tracking-[0.26em] text-primary uppercase">The bride's family</p>
-                <h3 className="mt-5 font-display text-3xl text-foreground sm:text-4xl">{wedding.brideFamily.parent}</h3>
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">With loving memories and prayers, we celebrate {wedding.couple.bride}, elder daughter, of {wedding.brideFamily.locality}.</p>
+                <h3 className="mt-4 font-display text-3xl leading-tight text-balance text-foreground sm:text-4xl">{wedding.brideFamily.parent}</h3>
+                <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-pretty text-muted-foreground">With loving memories and prayers, we celebrate {wedding.couple.bride}, elder daughter, of {wedding.brideFamily.locality}.</p>
               </Reveal>
             </div>
             <Reveal className="mt-10 text-center" delay={0.18}>
-              <p className="font-display text-2xl text-primary italic">With best compliments from near & dear</p>
+              <p className="mx-auto max-w-xs font-display text-2xl leading-snug text-balance text-primary italic sm:max-w-none">With best compliments from near & dear</p>
             </Reveal>
           </div>
         </section>
@@ -257,10 +257,10 @@ export function Invitation() {
           <div className="closing-lantern closing-lantern-left pointer-events-none absolute top-0 left-[8%] sm:left-[15%]" aria-hidden="true"><span /></div>
           <div className="closing-lantern closing-lantern-right pointer-events-none absolute top-0 right-[8%] sm:right-[15%]" aria-hidden="true"><span /></div>
           <Reveal className="relative mx-auto max-w-4xl">
-            <p className="font-arabic text-2xl text-gold-light sm:text-3xl" dir="rtl">جَزَاكَ ٱللَّٰهُ خَيْرًا</p>
+            <p className="font-arabic text-3xl leading-[1.9] text-gold-light sm:text-4xl" dir="rtl" lang="ar">جَزَاكَ ٱللَّٰهُ خَيْرًا</p>
             <div className="mx-auto mt-7 w-40 text-gold"><OrnamentDivider /></div>
-            <h2 className="mt-8 font-display text-5xl leading-[1.02] font-medium tracking-[-0.035em] text-balance sm:text-7xl">{wedding.messages.closing}</h2>
-            <p className="mt-7 font-display text-3xl text-gold-light italic sm:text-4xl">{wedding.messages.gratitude}</p>
+            <h2 className="mt-8 font-display text-4xl leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-6xl lg:text-7xl">{wedding.messages.closing}</h2>
+            <p className="mt-6 font-display text-3xl leading-tight text-gold-light italic sm:mt-7 sm:text-4xl">{wedding.messages.gratitude}</p>
             <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-ivory/65">With love and prayers,<br /><span className="font-display text-2xl text-ivory">{wedding.couple.groomShort} & {wedding.couple.brideShort}</span></p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <a href="#rsvp" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold px-7 text-[10px] font-semibold tracking-[0.2em] text-emerald-deep uppercase transition hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"><Check className="size-4" aria-hidden="true" /> Send your RSVP</a>

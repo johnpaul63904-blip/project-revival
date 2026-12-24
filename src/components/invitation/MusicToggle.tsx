@@ -46,7 +46,7 @@ export function MusicToggle() {
       aria-label={playing ? "Pause background music" : "Play background music"}
       aria-pressed={playing}
       title={unavailable ? "Audio is unavailable in this browser" : wedding.music.title}
-      className="fixed top-4 right-4 z-[80] flex min-h-11 items-center gap-2 rounded-full border border-gold/40 bg-emerald-deep/85 px-3.5 text-[9px] font-medium tracking-[0.16em] text-gold-light uppercase shadow-elegant backdrop-blur-md transition hover:border-gold hover:bg-emerald sm:top-6 sm:right-6 sm:px-4"
+      className="fixed top-2.5 right-4 z-[80] flex min-h-11 items-center gap-2 rounded-full border border-gold/40 bg-emerald-deep/85 px-3.5 text-[9px] font-medium tracking-[0.16em] text-gold-light uppercase shadow-elegant backdrop-blur-md transition hover:border-gold hover:bg-emerald sm:right-6 sm:px-4"
     >
       {playing ? <Volume2 className="size-4" aria-hidden="true" /> : <VolumeX className="size-4" aria-hidden="true" />}
       <span className="hidden sm:inline">{unavailable ? "Audio unavailable" : playing ? "Sound on" : "Sound off"}</span>

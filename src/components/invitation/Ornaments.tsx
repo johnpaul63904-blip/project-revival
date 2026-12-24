@@ -29,11 +29,37 @@ export function GeometricStar({ className = "" }: { className?: string }) {
   );
 }
 
-export function CornerOrnaments() {
+const cornerPositions = {
+  lg: {
+    top: ["top-4 left-4", "top-4 right-4 rotate-90"],
+    bottom: ["bottom-4 right-4 rotate-180", "bottom-4 left-4 -rotate-90"],
+    size: "size-12 sm:size-24",
+  },
+  sm: {
+    top: ["top-3 left-3 sm:top-4 sm:left-4", "top-3 right-3 rotate-90 sm:top-4 sm:right-4"],
+    bottom: ["bottom-3 right-3 rotate-180 sm:right-4 sm:bottom-4", "bottom-3 left-3 -rotate-90 sm:bottom-4 sm:left-4"],
+    size: "size-10 sm:size-14",
+  },
+} as const;
+
+/**
+ * Decorative frame corners. Containers must keep vertical padding larger than the
+ * ornament (lg: 4rem / 7rem from sm, sm: 3.25rem / 4.5rem from sm) so text never touches it.
+ * Use corners="bottom" on arch-topped frames, where top corners would cross the curve.
+ */
+export function CornerOrnaments({
+  size = "lg",
+  corners = "all",
+}: {
+  size?: "sm" | "lg";
+  corners?: "all" | "bottom";
+}) {
+  const set = cornerPositions[size];
+  const positions = corners === "bottom" ? set.bottom : [...set.top, ...set.bottom];
   return (
     <>
-      {["top-4 left-4", "top-4 right-4 rotate-90", "bottom-4 right-4 rotate-180", "bottom-4 left-4 -rotate-90"].map((position) => (
-        <svg key={position} className={`pointer-events-none absolute size-16 text-gold/65 sm:size-24 ${position}`} viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      {positions.map((position) => (
+        <svg key={position} className={`pointer-events-none absolute text-gold/65 ${set.size} ${position}`} viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <path d="M4 96V42C4 21 21 4 42 4H96M15 96V48C15 30 30 15 48 15H96" stroke="currentColor" strokeWidth="1" />
           <path d="M25 62C39 61 45 52 43 38C57 40 65 33 64 20M42 70C56 69 65 58 63 46M32 32C39 26 48 29 49 37C50 45 41 49 35 44C29 39 32 32 32 32Z" stroke="currentColor" strokeWidth="1.2" />
           <circle cx="5" cy="96" r="2.5" fill="currentColor" />
@@ -80,10 +106,10 @@ export function SectionHeading({
 }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <p className={`text-[10px] font-semibold tracking-[0.32em] uppercase sm:text-xs ${dark ? "text-gold" : "text-primary"}`}>
+      <p className={`mx-auto max-w-xs text-[10px] leading-5 font-semibold tracking-[0.24em] text-balance uppercase sm:max-w-none sm:text-xs sm:tracking-[0.32em] ${dark ? "text-gold" : "text-primary"}`}>
         {eyebrow}
       </p>
-      <h2 className={`mt-4 font-display text-4xl leading-[1.05] font-medium tracking-[-0.025em] text-balance sm:text-5xl lg:text-6xl ${dark ? "text-ivory" : "text-foreground"}`}>
+      <h2 className={`mt-4 font-display text-4xl leading-[1.1] font-medium tracking-[-0.025em] text-balance sm:text-5xl lg:text-6xl ${dark ? "text-ivory" : "text-foreground"}`}>
         {title}
       </h2>
       <div className={`mx-auto mt-5 w-44 ${dark ? "text-gold" : "text-gold-dark"}`}>
