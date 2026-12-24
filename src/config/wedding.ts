@@ -15,7 +15,7 @@ export const wedding = {
     relationship: "Elder son",
   },
   brideFamily: {
-    parent: "Abdul Rehamtunnisa (Late)",
+    parent: "Late Abdul Rehamtunnisa",
     locality: "Sanath Nagar",
     relationship: "Elder daughter",
   },
@@ -24,7 +24,8 @@ export const wedding = {
     displayDate: "10 January 2027",
     displayDay: "Sunday",
     displayTime: "10:30 a.m.",
-    hijriDate: "Hijri date to be confirmed",
+    // Add the Hijri date here once confirmed; while null, nothing is shown.
+    hijriDate: null as string | null,
     city: "Vijayawada",
   },
   messages: {

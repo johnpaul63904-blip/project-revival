@@ -133,7 +133,7 @@ export function Invitation() {
         <section id="date" className="pattern-dark relative overflow-hidden bg-emerald-deep px-5 py-24 text-ivory sm:px-8 sm:py-32">
           <div className="pointer-events-none absolute top-1/2 left-1/2 h-125 w-125 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/10 blur-3xl" />
           <div className="relative mx-auto max-w-6xl">
-            <Reveal><SectionHeading dark eyebrow="Save the date" title="A day written in our destiny" description="Insha Allah, our Nikah will take place on" /></Reveal>
+            <Reveal><SectionHeading dark eyebrow="Save the date" title="A day written in our destiny" description="In shaa Allah, our Nikah will take place on" /></Reveal>
             <Reveal className="mx-auto mt-14 max-w-5xl" delay={0.12}>
               <div className="date-frame relative border border-gold/45 px-5 pt-14 pb-[4.5rem] text-center sm:px-12 sm:pt-16 sm:pb-32">
                 <CornerOrnaments corners="bottom" />
@@ -152,7 +152,7 @@ export function Invitation() {
                   </div>
                   <div className="md:text-left">
                     <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{wedding.ceremony.city}</p>
-                    <p className="mt-2 text-xs leading-5 text-ivory/65 italic">{wedding.ceremony.hijriDate}</p>
+                    {wedding.ceremony.hijriDate ? <p className="mt-2 text-xs leading-5 text-ivory/65 italic">{wedding.ceremony.hijriDate}</p> : null}
                   </div>
                 </div>
                 <Countdown />
@@ -230,7 +230,7 @@ export function Invitation() {
                 <CornerOrnaments size="sm" />
                 <p className="text-[9px] font-semibold tracking-[0.26em] text-primary uppercase">The bride's family</p>
                 <h3 className="mt-4 font-display text-3xl leading-tight text-balance text-foreground sm:text-4xl">{wedding.brideFamily.parent}</h3>
-                <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-pretty text-muted-foreground">With loving memories and prayers, we celebrate {wedding.couple.bride}, elder daughter, of {wedding.brideFamily.locality}.</p>
+                <p className="mx-auto mt-4 max-w-sm text-sm leading-6 text-pretty text-muted-foreground">With loving memories and prayers, we celebrate the marriage of {wedding.couple.bride}, elder daughter of {wedding.brideFamily.parent}.</p>
               </Reveal>
             </div>
             <Reveal className="mt-10 text-center" delay={0.18}>
@@ -260,7 +260,7 @@ export function Invitation() {
           <footer className="relative mx-auto mt-24 flex max-w-6xl flex-col items-center gap-3 border-t border-gold/20 pt-7 text-[9px] tracking-[0.22em] text-ivory/45 uppercase sm:flex-row sm:justify-between">
             <span>{wedding.couple.groomShort} & {wedding.couple.brideShort}</span>
             <span>10.01.2027 · Vijayawada</span>
-            <span>Insha Allah</span>
+            <span>In shaa Allah</span>
           </footer>
         </section>
       </main>
