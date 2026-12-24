@@ -83,12 +83,6 @@ export const wedding = {
     embedUrl:
       "https://www.google.com/maps?q=Saisudha%20Function%20Hall%20Mahadevapuram%20Colony%20Vijayawada&output=embed",
   },
-  music: {
-    title: "Noor — original ambient instrumental",
-    // Optional: set a licensed audio URL such as "/audio/nasheed.mp3".
-    // When null, the invitation plays its built-in original ambient instrumental.
-    file: null as string | null,
-  },
   photos: {
     // Optional: add a licensed couple portrait URL to use in the couple section.
     couple: null as string | null,

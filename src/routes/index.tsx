@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AnimatePresence } from "motion/react";
 import { OpeningScene } from "@/components/invitation/OpeningScene";
 import { Invitation } from "@/components/invitation/Invitation";
-import { MusicToggle } from "@/components/invitation/MusicToggle";
 
 export const Route = createFileRoute("/")({
   ssr: false,
@@ -33,11 +32,8 @@ function WeddingExperience() {
   const completeOpening = useCallback(() => setEntered(true), []);
 
   return (
-    <>
-      <MusicToggle />
-      <AnimatePresence mode="wait">
-        {!entered ? <OpeningScene key="entrance" onComplete={completeOpening} /> : <Invitation key="invitation" />}
-      </AnimatePresence>
-    </>
+    <AnimatePresence mode="wait">
+      {!entered ? <OpeningScene key="entrance" onComplete={completeOpening} /> : <Invitation key="invitation" />}
+    </AnimatePresence>
   );
 }
